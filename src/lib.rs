@@ -3,7 +3,7 @@
 //! Rust implementation of `archlinux/sandcrawler`: a PKGBUILD linter that
 //! flags common packaging mistakes before they reach the repos.
 //!
-//! Upstream lives on gitlab.archlinux.org (GitHub mirror is docs-only);
+//! Upstream lives on gitlab.mirror.sigmaos.org (GitHub mirror is docs-only);
 //! this port implements the linter's rule engine: parse PKGBUILD text into
 //! assignments and apply lint rules producing severity-graded diagnostics.
 

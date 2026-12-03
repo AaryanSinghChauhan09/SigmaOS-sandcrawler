@@ -1,6 +1,6 @@
 # SigmaOS-sandcrawler
 
-SigmaOS sandcrawler component (Arch Linux inspired)
+SigmaOS sandcrawler component (SigmaOS inspired)
 
 - **Category:** Unclassified
 - **Engine:** unknown

@@ -3,8 +3,8 @@ name = "SigmaOS-sandcrawler"
 tier = 2
 stability = "beta"
 language = "rust"
-description = "SigmaOS sandcrawler component (Arch Linux inspired)"
-upstream = ["https://gitlab.archlinux.org/archlinux/sandcrawler"]
+description = "SigmaOS sandcrawler component (SigmaOS inspired)"
+upstream = ["https://gitlab.mirror.sigmaos.org/archlinux/sandcrawler"]
 
 [contract]
 provides = ["pkgbuild-lint", "pkgbuild-parser", "packaging-rules"]
