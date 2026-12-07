@@ -15,5 +15,5 @@ pub mod lint;
 pub mod pkgbuild;
 
 pub use error::LintError;
-pub use lint::{LintReport, Rule, Severity, lint_pkgbuild, lint_pkgbuild_text};
-pub use pkgbuild::{Assignment, PkgbuildDoc, parse_pkgbuild};
+pub use lint::{lint_pkgbuild, lint_pkgbuild_text, LintReport, Rule, Severity};
+pub use pkgbuild::{parse_pkgbuild, Assignment, PkgbuildDoc};

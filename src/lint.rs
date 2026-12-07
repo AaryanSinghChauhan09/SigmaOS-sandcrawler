@@ -63,7 +63,10 @@ pub struct LintReport {
 impl LintReport {
     /// Errors only.
     pub fn errors(&self) -> usize {
-        self.diagnostics.iter().filter(|d| d.severity == Severity::Error).count()
+        self.diagnostics
+            .iter()
+            .filter(|d| d.severity == Severity::Error)
+            .count()
     }
     /// Whether the report has any Error-severity diagnostics.
     pub fn has_errors(&self) -> bool {
@@ -80,19 +83,33 @@ pub fn lint_pkgbuild(doc: &PkgbuildDoc) -> LintReport {
     let mut r = LintReport::default();
     macro_rules! err {
         ($rule:expr, $msg:expr, $line:expr) => {
-            r.diagnostics.push(Diagnostic { rule: $rule, severity: Severity::Error, message: $msg.to_string(), line: $line })
+            r.diagnostics.push(Diagnostic {
+                rule: $rule,
+                severity: Severity::Error,
+                message: $msg.to_string(),
+                line: $line,
+            })
         };
     }
     macro_rules! warn {
         ($rule:expr, $msg:expr, $line:expr) => {
-            r.diagnostics.push(Diagnostic { rule: $rule, severity: Severity::Warning, message: $msg.to_string(), line: $line })
+            r.diagnostics.push(Diagnostic {
+                rule: $rule,
+                severity: Severity::Warning,
+                message: $msg.to_string(),
+                line: $line,
+            })
         };
     }
 
     // Required scalar fields.
     for field in ["pkgname", "pkgver", "pkgrel", "arch"] {
         if !doc.has(field) {
-            err!(Rule::MissingField(field), &format!("missing required field `{field}`"), None);
+            err!(
+                Rule::MissingField(field),
+                &format!("missing required field `{field}`"),
+                None
+            );
         }
     }
     if !doc.has("source") {
@@ -109,7 +126,11 @@ pub fn lint_pkgbuild(doc: &PkgbuildDoc) -> LintReport {
     if let Some(rel) = doc.get("pkgrel") {
         let cleaned = rel.trim_matches(|c| c == '"' || c == '\'');
         if cleaned.parse::<u32>().is_err() || cleaned.parse::<u32>().unwrap_or(0) < 1 {
-            let line = doc.assignments.iter().find(|a| a.name == "pkgrel").map(|a| a.line);
+            let line = doc
+                .assignments
+                .iter()
+                .find(|a| a.name == "pkgrel")
+                .map(|a| a.line);
             err!(Rule::BadPkgrel, "`pkgrel` must be an integer >= 1", line);
         }
     }
@@ -118,21 +139,32 @@ pub fn lint_pkgbuild(doc: &PkgbuildDoc) -> LintReport {
     if let Some(arch) = doc.get("arch") {
         let ok = arch.contains("x86_64") || arch.contains("any");
         if !ok {
-            let line = doc.assignments.iter().find(|a| a.name == "arch").map(|a| a.line);
+            let line = doc
+                .assignments
+                .iter()
+                .find(|a| a.name == "arch")
+                .map(|a| a.line);
             warn!(Rule::BadArch, "`arch` should include x86_64 or any", line);
         }
     }
 
     // pkgver() function vs pkgver= variable consistency.
     if doc.has_function("pkgver") && doc.has("pkgver") {
-        warn!(Rule::PkgverStyle, "both `pkgver` variable and `pkgver()` defined", None);
+        warn!(
+            Rule::PkgverStyle,
+            "both `pkgver` variable and `pkgver()` defined", None
+        );
     }
 
     // Non-free licenses.
     if let Some(lic) = doc.get("license") {
         for bad in ["nonfree", "custom:proprietary", "unknown"] {
             if lic.contains(bad) {
-                let line = doc.assignments.iter().find(|a| a.name == "license").map(|a| a.line);
+                let line = doc
+                    .assignments
+                    .iter()
+                    .find(|a| a.name == "license")
+                    .map(|a| a.line);
                 err!(Rule::BadLicense, &format!("non-free license `{bad}`"), line);
             }
         }
@@ -140,7 +172,8 @@ pub fn lint_pkgbuild(doc: &PkgbuildDoc) -> LintReport {
 
     // Integrity: if source has http(s) entries, some checksum array should exist.
     if let Some(src) = doc.get("source") {
-        let has_remote = src.contains("http://") || src.contains("https://") || src.contains("git+");
+        let has_remote =
+            src.contains("http://") || src.contains("https://") || src.contains("git+");
         if has_remote
             && !doc.has("md5sums")
             && !doc.has("sha1sums")
@@ -148,15 +181,26 @@ pub fn lint_pkgbuild(doc: &PkgbuildDoc) -> LintReport {
             && !doc.has("sha512sums")
             && !doc.has("b2sums")
         {
-            warn!(Rule::MissingIntegrity, "remote sources without integrity sums", None);
+            warn!(
+                Rule::MissingIntegrity,
+                "remote sources without integrity sums", None
+            );
         }
     }
 
     // Deprecated fields.
     for dep in ["packager", "groups"] {
         if doc.has(dep) {
-            let line = doc.assignments.iter().find(|a| a.name == dep).map(|a| a.line);
-            warn!(Rule::DeprecatedField(dep), &format!("`{dep}` is deprecated in PKGBUILD"), line);
+            let line = doc
+                .assignments
+                .iter()
+                .find(|a| a.name == dep)
+                .map(|a| a.line);
+            warn!(
+                Rule::DeprecatedField(dep),
+                &format!("`{dep}` is deprecated in PKGBUILD"),
+                line
+            );
         }
     }
 

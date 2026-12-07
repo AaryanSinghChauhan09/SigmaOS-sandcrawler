@@ -76,7 +76,9 @@ pub fn parse_pkgbuild(text: &str) -> Result<PkgbuildDoc, crate::LintError> {
         }
         // Function definition: name() { or name () {
         if let Some(pos) = line.find('(') {
-            if line[..pos].chars().all(|c| c.is_ascii_alphanumeric() || c == '_')
+            if line[..pos]
+                .chars()
+                .all(|c| c.is_ascii_alphanumeric() || c == '_')
                 && !line[..pos].is_empty()
                 && line[pos..].starts_with("()")
             {
@@ -84,7 +86,8 @@ pub fn parse_pkgbuild(text: &str) -> Result<PkgbuildDoc, crate::LintError> {
                 if name != "if" && name != "while" && name != "for" && name != "case" {
                     doc.functions.push(name);
                     in_func = true;
-                    func_depth = line.matches('{').count() as i32 - line.matches('}').count() as i32;
+                    func_depth =
+                        line.matches('{').count() as i32 - line.matches('}').count() as i32;
                     if func_depth <= 0 {
                         in_func = false;
                     }
@@ -97,7 +100,11 @@ pub fn parse_pkgbuild(text: &str) -> Result<PkgbuildDoc, crate::LintError> {
             let name = line[..eq].trim().to_string();
             if name.chars().all(|c| c.is_ascii_alphanumeric() || c == '_') && !name.is_empty() {
                 let value = strip_comment(&line[eq + 1..]).trim().to_string();
-                doc.assignments.push(Assignment { name, value, line: line_no });
+                doc.assignments.push(Assignment {
+                    name,
+                    value,
+                    line: line_no,
+                });
             }
         }
     }
