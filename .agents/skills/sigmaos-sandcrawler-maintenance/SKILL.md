@@ -1,6 +1,6 @@
 ---
 name: sigmaos-sandcrawler-maintenance
-description: Maintain SigmaOS-sandcrawler (system): SigmaOS sandcrawler component (SigmaOS inspired)
+description: "Maintain SigmaOS-sandcrawler (system): SigmaOS sandcrawler component (SigmaOS inspired)"
 ---
 
 # SigmaOS-sandcrawler Maintenance & Parity Skill
