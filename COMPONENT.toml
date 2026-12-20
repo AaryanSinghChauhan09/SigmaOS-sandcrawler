@@ -3,7 +3,7 @@ name = "SigmaOS-sandcrawler"
 tier = 2
 stability = "beta"
 language = "rust"
-description = "SigmaOS sandcrawler component (SigmaOS inspired)"
+description = "Error types for the sandcrawler linter"
 upstream = ["https://gitlab.mirror.sigmaos.org/archlinux/sandcrawler"]
 
 [contract]
