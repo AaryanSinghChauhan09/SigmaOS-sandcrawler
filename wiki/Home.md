@@ -1,6 +1,6 @@
 # SigmaOS-sandcrawler
 
-SigmaOS sandcrawler component (SigmaOS inspired)
+Error types for the sandcrawler linter.
 
 ## Overview
 
