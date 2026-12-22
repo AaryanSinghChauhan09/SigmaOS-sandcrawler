@@ -4,7 +4,7 @@
 
 ## 1. Current Working Status
 
-- **Description:** SigmaOS sandcrawler component (SigmaOS inspired)
+- **Description:** Error types for the sandcrawler linter
 - **Working State:** **Implemented & Tested**
 - **Component Metadata:** Name `SigmaOS-sandcrawler` · Version `0.1.0` · Kind `unknown` · Category `Unclassified`
 - **Declared Maturity:** `Implemented` | **Active Registry (`COMPONENTS-ACTIVE.toml`):** No
