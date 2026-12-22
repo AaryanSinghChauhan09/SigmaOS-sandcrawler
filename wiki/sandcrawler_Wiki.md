@@ -4,7 +4,7 @@ SigmaOS sandcrawler component (SigmaOS inspired)
 
 ## Component contract
 
-- **Provides:** pkgbuild-lint, pkgbuild-parser, packaging-rules
+- **Provides:** `pkgbuild-lint`, `pkgbuild-parser`, `packaging-rules`
 - **Maturity:** Implemented
 - **Language:** rust
 
