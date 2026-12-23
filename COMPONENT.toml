@@ -4,6 +4,7 @@ tier = 2
 stability = "beta"
 language = "rust"
 description = "Error types for the sandcrawler linter"
+license = "GPL-3.0-or-later"
 upstream = ["https://gitlab.mirror.sigmaos.org/archlinux/sandcrawler"]
 
 [contract]
